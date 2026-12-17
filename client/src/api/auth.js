@@ -6,7 +6,7 @@ import { ApiError, apiRequest, getApiUrl } from './client';
  */
 export async function getCurrentUser() {
   try {
-    return await apiRequest('/me', { method: 'GET' });
+    return await apiRequest('/api/me', { method: 'GET' });
   } catch (err) {
     if (err instanceof ApiError && err.status === 401) {
       return null;

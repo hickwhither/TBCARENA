@@ -26,10 +26,10 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use('/auth', authRoutes);
-app.use('/duels', duelRoutes);
-app.use('/leaderboard', leaderboardRoutes);
+app.use('/api/duels', duelRoutes);
+app.use('/api/leaderboard', leaderboardRoutes);
 
-app.get('/me', requireAuth, (req, res) => {
+app.get('/api/me', requireAuth, (req, res) => {
   res.json({
     id: req.user.id,
     cfSub: req.user.cfSub,

@@ -13,15 +13,7 @@ export default defineConfig({
         target: apiTarget,
         changeOrigin: true,
       },
-      "/me": {
-        target: apiTarget,
-        changeOrigin: true,
-      },
-      "/duels": {
-        target: apiTarget,
-        changeOrigin: true,
-      },
-      "/leaderboard": {
+      "/api": {
         target: apiTarget,
         changeOrigin: true,
       },
