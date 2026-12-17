@@ -106,10 +106,6 @@ export function Dashboard() {
             <div className="card-body items-center text-center gap-4 py-8">
               <div className="space-y-1">
                 <h3 className="text-xl font-bold">1v1 Quick Match</h3>
-                <p className="text-sm text-base-content/70 max-w-md">
-                  Get matched with an opponent near your TBCArena rating. First player to get
-                  Accepted on Codeforces wins!
-                </p>
               </div>
 
               {matchingOpponent ? (

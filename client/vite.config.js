@@ -2,24 +2,26 @@ import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 
+const apiTarget = process.env.API_URL || "http://localhost:3000";
+
 export default defineConfig({
   plugins: [tailwindcss(), react()],
   server: {
     proxy: {
       "/auth": {
-        target: "http://localhost:3000",
+        target: apiTarget,
         changeOrigin: true,
       },
       "/me": {
-        target: "http://localhost:3000",
+        target: apiTarget,
         changeOrigin: true,
       },
       "/duels": {
-        target: "http://localhost:3000",
+        target: apiTarget,
         changeOrigin: true,
       },
       "/socket.io": {
-        target: "http://localhost:3000",
+        target: apiTarget,
         changeOrigin: true,
         ws: true,
       },
