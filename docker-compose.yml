@@ -2,15 +2,15 @@ services:
   api:
     image: node:22-alpine
     working_dir: /app
-    command: sh -c "npm install && npm run dev"
+    command: sh -c "npm install && npm run start"
     ports:
       - "3000:3000"
     env_file:
       - ./api/.env
     environment:
       PORT: "3000"
-      NODE_ENV: development
-      CLIENT_URL: http://localhost:5173
+      NODE_ENV: production
+      CLIENT_URL: https://hw.io.vn
     volumes:
       - ./api:/app
       - api_node_modules:/app/node_modules
