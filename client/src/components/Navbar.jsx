@@ -3,7 +3,7 @@ import { useAuth } from '../hooks/useAuth';
 import { getCodeforcesRank } from '../utils/codeforces';
 import { CodeforcesIcon } from './CodeforcesIcon';
 
-export function Navbar() {
+export function Navbar({ activePage, onNavigate }) {
   const { user, loading, loginWithCodeforces, logout } = useAuth();
   const [loggingOut, setLoggingOut] = useState(false);
 
@@ -21,13 +21,36 @@ export function Navbar() {
 
   return (
     <header className="navbar bg-base-100/90 backdrop-blur border-b border-base-300 px-4 sm:px-8">
-      <div className="flex-1">
-        <a href="/" className="flex items-center gap-2.5 font-bold text-lg tracking-tight">
+      <div className="flex-1 flex items-center gap-4">
+        <button
+          type="button"
+          onClick={() => onNavigate('arena')}
+          className="flex items-center gap-2.5 font-bold text-lg tracking-tight cursor-pointer"
+        >
           <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary/15 text-primary font-mono text-sm">
             &lt;/&gt;
           </span>
           <span>TBCArena</span>
-        </a>
+        </button>
+
+        <nav className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => onNavigate('arena')}
+            className={`btn btn-sm ${activePage === 'arena' ? 'btn-primary btn-soft' : 'btn-ghost'}`}
+          >
+            Arena
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('leaderboard')}
+            className={`btn btn-sm ${
+              activePage === 'leaderboard' ? 'btn-primary btn-soft' : 'btn-ghost'
+            }`}
+          >
+            Leaderboard
+          </button>
+        </nav>
       </div>
 
       <div className="flex-none flex items-center gap-3">

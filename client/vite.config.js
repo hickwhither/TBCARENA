@@ -21,6 +21,10 @@ export default defineConfig({
         target: apiTarget,
         changeOrigin: true,
       },
+      "/leaderboard": {
+        target: apiTarget,
+        changeOrigin: true,
+      },
       "/socket.io": {
         target: apiTarget,
         changeOrigin: true,

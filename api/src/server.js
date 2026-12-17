@@ -8,6 +8,7 @@ import './models/User.js';
 import './models/Duel.js';
 import authRoutes from './routes/auth.js';
 import duelRoutes from './routes/duels.js';
+import leaderboardRoutes from './routes/leaderboard.js';
 import { requireAuth } from './middleware/auth.js';
 import { setupSocket } from './socket.js';
 
@@ -26,6 +27,7 @@ app.use(cookieParser());
 
 app.use('/auth', authRoutes);
 app.use('/duels', duelRoutes);
+app.use('/leaderboard', leaderboardRoutes);
 
 app.get('/me', requireAuth, (req, res) => {
   res.json({
